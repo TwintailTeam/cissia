@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 import { AlertCircleIcon, CloseIcon, HelpIcon, InfoIcon, WarningIcon } from "../icons";
-import { Button, type ButtonTone } from "./Button";
+import { Button } from "./Button";
+import type { Tone } from "../types";
+import { DIALOG_ICON, DIALOG_TITLE } from "../tones";
 
 export type DialogType = "error" | "warning" | "info" | "confirm";
 
@@ -13,6 +15,7 @@ export interface DialogButton {
 
 export interface DialogProps {
     type: DialogType;
+    tone?: Tone;
     title: string;
     message: string;
     buttons: DialogButton[];
@@ -21,33 +24,30 @@ export interface DialogProps {
     onClose: () => void;
 }
 
-const iconMap: Record<DialogType, ReactNode> = {
-    error: <AlertCircleIcon className="w-8 h-8 text-red-500" />,
-    warning: <WarningIcon className="w-8 h-8 text-amber-500" />,
-    info: <InfoIcon className="w-8 h-8 text-blue-400" />,
-    confirm: <HelpIcon className="w-8 h-8 text-purple-400" />,
+const iconMap: Record<DialogType, ComponentType<{ className?: string }>> = {
+    error: AlertCircleIcon,
+    warning: WarningIcon,
+    info: InfoIcon,
+    confirm: HelpIcon,
 };
 
-const titleGradientMap: Record<DialogType, string> = {
-    error: "from-white to-red-200",
-    warning: "from-white to-amber-200",
-    info: "from-white to-blue-200",
-    confirm: "from-white to-purple-200",
+const typeTone: Record<DialogType, Tone> = {
+    error: "danger",
+    warning: "warning",
+    info: "info",
+    confirm: "accent",
 };
 
-const toneMap: Record<NonNullable<DialogButton["variant"]>, ButtonTone> = {
-    primary: "accent",
-    danger: "danger",
-    secondary: "normal",
-};
+export function Dialog({ type, tone = typeTone[type], title, message, buttons, isClosing = false, onButtonClick, onClose }: DialogProps) {
+    const Icon = iconMap[type];
+    const buttonTone: Record<NonNullable<DialogButton["variant"]>, Tone> = { primary: tone, danger: "danger", secondary: "normal" };
 
-export function Dialog({ type, title, message, buttons, isClosing = false, onButtonClick, onClose }: DialogProps) {
     return (
         <div className={`rounded-2xl w-[90vw] max-w-lg bg-[#0c0c0c] border border-white/10 flex flex-col p-6 overflow-hidden shadow-2xl ${isClosing ? "animate-zoom-out" : "animate-zoom-in"}`}>
             <div className="flex flex-row items-center justify-between mb-4">
                 <div className="flex flex-row items-center gap-4">
-                    <div className="p-2 rounded-xl bg-white/5">{iconMap[type]}</div>
-                    <h2 className={`text-white font-bold text-xl bg-gradient-to-r ${titleGradientMap[type]} bg-clip-text text-transparent`}>{title}</h2>
+                    <div className="p-2 rounded-xl bg-white/5"><Icon className={`w-8 h-8 ${DIALOG_ICON[tone]}`} /></div>
+                    <h2 className={`text-white font-bold text-xl bg-gradient-to-r ${DIALOG_TITLE[tone]} bg-clip-text text-transparent`}>{title}</h2>
                 </div>
                 <Button variant="icon" size="md" onClick={onClose}><CloseIcon className="w-5 h-5" /></Button>
             </div>
@@ -58,7 +58,7 @@ export function Dialog({ type, title, message, buttons, isClosing = false, onBut
 
             <div className="flex justify-end gap-3">
                 {buttons.map((button, index) => (
-                    <Button key={index} variant="action" tone={toneMap[button.variant ?? "secondary"]}
+                    <Button key={index} variant="action" tone={buttonTone[button.variant ?? "secondary"]}
                         onClick={() => {
                             if (button.onClick) button.onClick();
                             if (!button.preventClose) onButtonClick(index);

@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { Dialog, type DialogButton, type DialogType } from "./Dialog";
+import type { Tone } from "../types";
 
 export interface DialogOverlayProps {
     open: boolean;
     type: DialogType;
+    tone?: Tone;
     title: string;
     message: string;
     buttons: DialogButton[];
     onClose: (index: number) => void;
 }
 
-export function DialogOverlay({ open, type, title, message, buttons, onClose }: DialogOverlayProps) {
+export function DialogOverlay({ open, type, tone, title, message, buttons, onClose }: DialogOverlayProps) {
     const [isClosing, setIsClosing] = useState(false);
 
     const handleClose = () => {
@@ -62,6 +64,7 @@ export function DialogOverlay({ open, type, title, message, buttons, onClose }: 
             <div className="relative z-10">
                 <Dialog
                     type={type}
+                    tone={tone}
                     title={title}
                     message={message}
                     buttons={buttons}

@@ -1205,3 +1205,39 @@ export const TOOLTIP_HELP_ICON: Record<Tone, string> = {
     pink: "hover:text-pink-400 hover:drop-shadow-[0_0_8px_rgba(244,114,182,0.4)]",
     emerald: "hover:text-emerald-400 hover:drop-shadow-[0_0_8px_rgba(52,211,153,0.4)]",
 };
+
+export const DIALOG_ICON: Record<Tone, string> = {
+    normal: "text-white",
+    accent: "text-purple-400",
+    info: "text-blue-400",
+    success: "text-green-400",
+    warning: "text-amber-500",
+    caution: "text-yellow-400",
+    danger: "text-red-500",
+    muted: "text-gray-400",
+    soft: "text-white/70",
+    deep: "text-zinc-400",
+    dim: "text-white/50",
+    discord: "text-[#5865F2]",
+    gloss: "text-blue-300",
+    pink: "text-pink-400",
+    emerald: "text-emerald-400",
+};
+
+export const DIALOG_TITLE: Record<Tone, string> = {
+    normal: "from-white to-zinc-300",
+    accent: "from-white to-purple-200",
+    info: "from-white to-blue-200",
+    success: "from-white to-green-200",
+    warning: "from-white to-amber-200",
+    caution: "from-white to-yellow-200",
+    danger: "from-white to-red-200",
+    muted: "from-white to-gray-300",
+    soft: "from-white to-white/70",
+    deep: "from-white to-zinc-400",
+    dim: "from-white to-white/50",
+    discord: "from-white to-[#b4bbf8]",
+    gloss: "from-white to-blue-300",
+    pink: "from-white to-pink-200",
+    emerald: "from-white to-emerald-200",
+};
