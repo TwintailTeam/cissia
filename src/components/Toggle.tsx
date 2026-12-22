@@ -58,7 +58,7 @@ export function Toggle({ variant = "switch", checked, onChange, tone = "accent",
             <div className="flex flex-col gap-1 pr-4">
                 <div className="flex items-center gap-2">
                     <label className={`text-base font-medium transition-colors pointer-events-none ${interactive ? `text-white ${TOGGLE_LABEL_HOVER[tone]}` : "text-zinc-200"}`}>{label}</label>
-                    {helpText && <div onClick={e => e.stopPropagation()}><Tooltip variant="rich" text={helpText} /></div>}
+                    {helpText && <div onClick={e => e.stopPropagation()}><Tooltip variant="rich" tone={tone} text={helpText} /></div>}
                 </div>
                 {description && <span className={`text-sm pointer-events-none ${descriptionClassName ?? "text-zinc-400"}`}>{description}</span>}
             </div>

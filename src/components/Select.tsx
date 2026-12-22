@@ -25,7 +25,7 @@ export function Select({ label, description, helpText, tone = "accent", options,
                 <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
                         <label className={`text-base font-medium ${disabled ? "text-zinc-200" : "text-white"}`}>{label}</label>
-                        {helpText && <Tooltip variant="rich" text={helpText} />}
+                        {helpText && <Tooltip variant="rich" tone={tone} text={helpText} />}
                     </div>
                     {description && <span className="text-sm text-zinc-400">{description}</span>}
                 </div>

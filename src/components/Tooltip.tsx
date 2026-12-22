@@ -2,6 +2,8 @@ import { cloneElement, isValidElement, useRef, useState, type ReactElement, type
 import { createPortal } from "react-dom";
 import { arrow, autoUpdate, flip, FloatingArrow, offset, safePolygon, shift, useDismiss, useFocus, useFloating, useHover, useInteractions, useRole, type Placement } from "@floating-ui/react";
 import { HelpIcon } from "../icons";
+import type { Tone } from "../types";
+import { TOOLTIP_HELP_ICON } from "../tones";
 
 export type TooltipVariant = "rich" | "compact" | "sidebar";
 
@@ -14,11 +16,12 @@ export interface TooltipProps {
     disabled?: boolean;
     asChild?: boolean;
     portal?: boolean;
+    tone?: Tone;
 }
 
 const DEFAULT_SIDE: Record<TooltipVariant, Placement> = { rich: "top", compact: "top", sidebar: "right" };
 
-export function Tooltip({ text, children, variant = "compact", side, distance, disabled = false, asChild = false, portal }: TooltipProps) {
+export function Tooltip({ text, children, variant = "compact", side, distance, disabled = false, asChild = false, portal, tone = "accent" }: TooltipProps) {
     const isRich = variant === "rich";
     const isSidebar = variant === "sidebar";
     const [open, setOpen] = useState(false);
@@ -69,7 +72,7 @@ export function Tooltip({ text, children, variant = "compact", side, distance, d
         return (
             <>
                 <span className="relative inline-flex items-center justify-center transition-all duration-200" ref={refs.setReference} {...getReferenceProps({ tabIndex: 0 })}>
-                    {children ?? <HelpIcon className="w-4 h-4 text-zinc-500 hover:text-purple-400 hover:scale-110 transition-all duration-200 cursor-help drop-shadow-sm hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]" />}
+                    {children ?? <HelpIcon className={`w-4 h-4 text-zinc-500 hover:scale-110 transition-all duration-200 cursor-help drop-shadow-sm ${TOOLTIP_HELP_ICON[tone]}`} />}
                 </span>
                 {show && createPortal(
                     <div ref={refs.setFloating} style={{ ...floatingStyles, animation: "fadeIn 150ms ease-out" }} className="z-[9999] rounded-xl border border-white/10 bg-zinc-900/90 px-3.5 py-2.5 text-[12px] text-zinc-100 shadow-[0_14px_35px_rgba(0,0,0,0.45)] w-[min(92vw,420px)]" {...getFloatingProps()}>

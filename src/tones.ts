@@ -1187,3 +1187,21 @@ export const TOGGLE_PING_CORE: Record<Tone, string> = {
     pink: "bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.9)]",
     emerald: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]",
 };
+
+export const TOOLTIP_HELP_ICON: Record<Tone, string> = {
+    normal: "hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]",
+    accent: "hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]",
+    info: "hover:text-blue-400 hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.4)]",
+    success: "hover:text-green-400 hover:drop-shadow-[0_0_8px_rgba(74,222,128,0.4)]",
+    warning: "hover:text-amber-400 hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]",
+    caution: "hover:text-yellow-400 hover:drop-shadow-[0_0_8px_rgba(250,204,21,0.4)]",
+    danger: "hover:text-red-400 hover:drop-shadow-[0_0_8px_rgba(248,113,113,0.4)]",
+    muted: "hover:text-gray-400 hover:drop-shadow-[0_0_8px_rgba(156,163,175,0.4)]",
+    soft: "hover:text-white/70 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]",
+    deep: "hover:text-zinc-400 hover:drop-shadow-[0_0_8px_rgba(161,161,170,0.4)]",
+    dim: "hover:text-white/40 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]",
+    discord: "hover:text-[#5865F2] hover:drop-shadow-[0_0_8px_rgba(88,101,242,0.4)]",
+    gloss: "hover:text-blue-300 hover:drop-shadow-[0_0_8px_rgba(147,197,253,0.4)]",
+    pink: "hover:text-pink-400 hover:drop-shadow-[0_0_8px_rgba(244,114,182,0.4)]",
+    emerald: "hover:text-emerald-400 hover:drop-shadow-[0_0_8px_rgba(52,211,153,0.4)]",
+};
