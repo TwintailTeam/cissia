@@ -1,4 +1,5 @@
 export { Badge, type BadgeProps, type BadgeVariant, type BadgeTone } from "./components/Badge";
+export { Background, type BackgroundProps } from "./components/Background";
 export { Banner, type BannerProps, type BannerVariant } from "./components/Banner";
 export { Button, type ButtonProps, type ButtonVariant, type ButtonTone, type ButtonSize } from "./components/Button";
 export { CachedImage } from "./components/CachedImage";
@@ -10,9 +11,10 @@ export { EmptyState, type EmptyStateProps, type EmptyStateVariant } from "./comp
 export { DialogOverlay, type DialogOverlayProps } from "./components/DialogOverlay";
 export { IconTile, type IconTileProps, type IconTileVariant } from "./components/IconTile";
 export { InfoOverlay, type InfoOverlayProps, type InfoOverlayVariant, type StatItem } from "./components/InfoOverlay";
-export { Input, type InputProps } from "./components/Input";
+export { Input, type InputProps, type InputVariant } from "./components/Input";
 export { ListRow, type ListRowProps, type ListRowVariant } from "./components/ListRow";
 export { MediaControls, type MediaControlsProps, type MediaOption } from "./components/MediaControls";
+export { PageBackdrop, type PageBackdropProps } from "./components/PageBackdrop";
 export { PageHeader, type PageHeaderProps, type PageHeaderTone } from "./components/PageHeader";
 export { PageOverlay, type PageOverlayProps } from "./components/PageOverlay";
 export { Panel, type PanelProps, type PanelVariant, type PanelSize } from "./components/Panel";

@@ -325,3 +325,20 @@ export function GitHubIcon(props: IconProps) {
         </svg>
     );
 }
+
+export function HandHeartIcon(props: IconProps) {
+    return (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" {...props}>
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10.5l-3.2-3.1a2 2 0 012.8-2.9l.4.4.4-.4a2 2 0 012.8 2.9L12 10.5z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 16.5l3.3-2.8a2 2 0 011.3-.5H13a1.5 1.5 0 010 3h-3m4.5 0l4.1-3.4a1.5 1.5 0 012 2.2l-4.4 4.2a3 3 0 01-2.1.8H8.5L6.5 21.5" />
+        </svg>
+    );
+}
+
+export function SearchIcon(props: IconProps) {
+    return (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" {...props}>
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+    );
+}

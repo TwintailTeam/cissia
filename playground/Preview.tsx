@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Banner, Button, Card, ContextMenu, DialogOverlay, Dropdown, type DropdownVariant, EmptyState, SpeedGraph, StatTile, StorageBar, BarsIcon, LoaderIcon, UploadIcon, WarningIcon, CheckIcon, ImageIcon, ChevronUpIcon, ChevronDownIcon, CloseIcon, SpinnerIcon, CalendarIcon, WineIcon, ClockIcon, DownloadCloudIcon, DownloadIcon, FolderIcon, FolderOpenIcon, HeartIcon, InfoIcon, PlayIcon, PlusCircleIcon, ServerIcon, SettingsIcon, SlidersIcon, TerminalIcon, TrashIcon, WrenchIcon, IconTile, InfoOverlay, ListRow, PageHeader, PageOverlay, Panel, PopupOverlay, ProgressBar, SteamIcon, formatPlaytime, formatLastPlayed, Input, SidebarItem, Tabs, type Tab, MediaControls, PathInput, Section, Select, Toggle, Tooltip, type ButtonSize, type ButtonTone, type ButtonVariant, type DialogType } from "cissia";
+import { Badge, Banner, Button, Card, ContextMenu, DialogOverlay, Dropdown, type DropdownVariant, EmptyState, SpeedGraph, StatTile, StorageBar, BarsIcon, LoaderIcon, UploadIcon, WarningIcon, CheckIcon, ImageIcon, ChevronUpIcon, ChevronDownIcon, CloseIcon, SpinnerIcon, CalendarIcon, WineIcon, ClockIcon, DownloadCloudIcon, DownloadIcon, FolderIcon, FolderOpenIcon, HandHeartIcon, HeartIcon, InfoIcon, PlayIcon, PlusCircleIcon, ServerIcon, SettingsIcon, SlidersIcon, TerminalIcon, TrashIcon, WrenchIcon, IconTile, InfoOverlay, ListRow, PageHeader, PageOverlay, Panel, PopupOverlay, ProgressBar, SteamIcon, formatPlaytime, formatLastPlayed, Input, SidebarItem, Tabs, type Tab, MediaControls, PathInput, Section, Select, Toggle, Tooltip, type ButtonSize, type ButtonTone, type ButtonVariant, type DialogType } from "cissia";
 
 const ALL_TONES: ButtonTone[] = ["normal", "accent", "info", "success", "warning", "caution", "danger", "muted", "soft", "deep", "dim", "discord", "gloss", "pink", "emerald"];
 
@@ -42,7 +42,7 @@ const DROPDOWN_VARIANTS: { variant: DropdownVariant, size: ButtonSize }[] = [
 
 const DIALOG_TYPES: DialogType[] = ["error", "warning", "info", "confirm"];
 
-const TAB_ICONS = [SlidersIcon, DownloadIcon, FolderIcon, TerminalIcon, InfoIcon, SettingsIcon, WineIcon, ServerIcon, WrenchIcon, HeartIcon, CalendarIcon, ClockIcon, TrashIcon, PlusCircleIcon, FolderOpenIcon];
+const TAB_ICONS = [SlidersIcon, DownloadIcon, FolderIcon, TerminalIcon, InfoIcon, SettingsIcon, WineIcon, ServerIcon, WrenchIcon, HeartIcon, CalendarIcon, ClockIcon, TrashIcon, PlusCircleIcon, FolderOpenIcon, HandHeartIcon];
 
 const TABS: Tab[] = ALL_TONES.map((tone, index) => ({
     id: tone,
@@ -273,6 +273,7 @@ export function Preview() {
                 <Input label="Text" description="Saves on blur, Enter or Escape." value={text} onChange={(e) => setText(e.target.value)} />
                 <Input label="With help" helpText="Explains what this field does." value={text} onChange={(e) => setText(e.target.value)} />
                 <Input label="Disabled" description="Cannot be edited." value={text} disabled onChange={() => { }} />
+                <Input variant="search" label="Search" placeholder="Search games, developers or publishers..." value={text} onChange={(e) => setText(e.target.value)} />
                 {ALL_TONES.map(tone => (
                     <Input key={tone} tone={tone} label={tone} description="focus it to see the ring" value={text} onChange={(e) => setText(e.target.value)} />
                 ))}
