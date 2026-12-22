@@ -28,8 +28,11 @@ export function PageOverlay({ open, onClose, children }: PageOverlayProps) {
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'translateZ(0)',
+                background: 'rgba(0,0,0,0.5)',
                 visibility: open ? 'visible' : 'hidden',
-                background: 'rgba(0,0,0,0.5)'
+                opacity: open ? 1 : 0,
+                // Closing: fade with the page, hide only once both are done
+                transition: open ? 'opacity 300ms ease-out' : 'opacity 300ms ease-out, visibility 0s linear 300ms',
             }}
         >
             <div
