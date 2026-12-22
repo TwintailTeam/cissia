@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "./Button";
 import { PauseIcon, PlayIcon, SpinnerIcon } from "../icons";
 import type { Tone } from "../types";
@@ -10,7 +10,7 @@ export interface BackgroundProps {
     /** Static background, used when there is no playable live one */
     still?: string;
     tone?: Tone;
-    /** Zooms the background in and hides the pause button while a page covers it */
+    /** Zooms the background in, pauses a live one and hides the pause button while a page covers it */
     pageOpen?: boolean;
     playLabel?: string;
     pauseLabel?: string;
@@ -43,6 +43,12 @@ export function Background({ live, still, tone = "accent", pageOpen = false, pla
         // A cached image can load before its first paint and skip the transition, so drop the older layers on a timer
         setTimeout(() => setLayers((current) => (current.some((layer) => layer.id === id) ? current.slice(current.findIndex((layer) => layer.id === id)) : current)), 350);
     };
+    // Nothing to see behind an open page, so stop decoding until it closes unless the user paused it
+    useEffect(() => {
+        if (pageOpen) video.current?.pause();
+        else if (pausedSrc !== src) video.current?.play().catch(() => {});
+    }, [pageOpen, src, pausedSrc]);
+
     const togglePause = () => {
         if (video.current?.paused) video.current.play().catch(() => {});
         else video.current?.pause();
@@ -58,7 +64,7 @@ export function Background({ live, still, tone = "accent", pageOpen = false, pla
                         const className = `absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out ${layer.ready ? "opacity-100" : "opacity-0"}`;
                         const onError = () => setFailed((current) => [...current, layer.src]);
                         return isVideo(layer.src) ? (
-                            <video key={layer.id} ref={layer === top ? video : undefined} src={layer.src} autoPlay={pausedSrc !== layer.src} muted loop playsInline className={className} onCanPlay={() => ready(layer.id)} onError={onError} />
+                            <video key={layer.id} ref={layer === top ? video : undefined} src={layer.src} autoPlay={!pageOpen && pausedSrc !== layer.src} muted loop playsInline className={className} onCanPlay={() => ready(layer.id)} onError={onError} />
                         ) : (
                             <img key={layer.id} src={layer.src} alt="" decoding="async" className={className} onLoad={() => ready(layer.id)} onError={onError} />
                         );
