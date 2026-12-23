@@ -4,7 +4,8 @@ export interface PageBackdropProps {
 
 /** Darkens and frosts the background while any PageOverlay is open, render it once next to the pages */
 export function PageBackdrop({ open }: PageBackdropProps) {
-    const fade = `transition-opacity duration-300 ease-out ${open ? "opacity-100" : "opacity-0"}`;
+    // visibility flips at the end of the fade, so once closed the layers leave the compositor
+    const fade = `transition-[opacity,visibility] duration-300 ease-out ${open ? "opacity-100 visible" : "opacity-0 invisible"}`;
     return (
         <>
             <div className={`absolute inset-0 left-16 z-15 bg-black/50 pointer-events-none ${fade}`} aria-hidden />

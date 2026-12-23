@@ -39,8 +39,7 @@ export function Panel({ title, onClose, children, variant = "settings", tone = "
     const footerSurface = PANEL_FOOTER[tone];
 
     return (
-        <div className={`rounded-2xl ${SIZE[size]} ${shell} border border-white/10 flex flex-col overflow-hidden shadow-2xl ${closing ? 'animate-zoom-out' : 'animate-zoom-in'} relative group/settings`}
-            style={{ willChange: 'transform, opacity', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+        <div className={`rounded-2xl ${SIZE[size]} ${shell} border border-white/10 flex flex-col overflow-hidden shadow-2xl ${closing ? 'animate-zoom-out' : 'animate-zoom-in'} relative group/settings`}>
 
             {variant === "popup" ? (
                 <div className="relative h-48 w-full flex-shrink-0">

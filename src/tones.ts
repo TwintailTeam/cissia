@@ -858,7 +858,7 @@ export const PROGRESS_FILL: Record<Tone, string> = {
 export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     normal: {
         active: "text-white bg-white/15 shadow-[0_0_12px_rgba(255,255,255,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(255,255,255,0.15)]",
+        idle: "text-white/70 hover:text-white hover:bg-white/15 hover:shadow-[0_0_12px_rgba(255,255,255,0.3)]",
         ring: "text-white",
         ringGlow: "drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]",
         burst: "text-white/90 drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]",
@@ -868,7 +868,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     accent: {
         active: "text-purple-400 bg-purple-500/15 shadow-[0_0_12px_rgba(147,51,234,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(147,51,234,0.15)]",
+        idle: "text-white/70 hover:text-purple-400 hover:bg-purple-500/15 hover:shadow-[0_0_12px_rgba(147,51,234,0.3)]",
         ring: "text-purple-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]",
         burst: "text-purple-300/90 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)]",
@@ -878,7 +878,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     info: {
         active: "text-blue-400 bg-blue-500/15 shadow-[0_0_12px_rgba(37,99,235,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(37,99,235,0.15)]",
+        idle: "text-white/70 hover:text-blue-400 hover:bg-blue-500/15 hover:shadow-[0_0_12px_rgba(37,99,235,0.3)]",
         ring: "text-blue-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(96,165,250,0.6)]",
         burst: "text-blue-300/90 drop-shadow-[0_0_12px_rgba(96,165,250,0.9)]",
@@ -888,7 +888,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     success: {
         active: "text-green-400 bg-green-500/15 shadow-[0_0_12px_rgba(22,163,74,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(22,163,74,0.15)]",
+        idle: "text-white/70 hover:text-green-400 hover:bg-green-500/15 hover:shadow-[0_0_12px_rgba(22,163,74,0.3)]",
         ring: "text-green-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(74,222,128,0.6)]",
         burst: "text-green-300/90 drop-shadow-[0_0_12px_rgba(74,222,128,0.9)]",
@@ -898,7 +898,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     warning: {
         active: "text-amber-400 bg-amber-500/15 shadow-[0_0_12px_rgba(217,119,6,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(217,119,6,0.15)]",
+        idle: "text-white/70 hover:text-amber-400 hover:bg-amber-500/15 hover:shadow-[0_0_12px_rgba(217,119,6,0.3)]",
         ring: "text-amber-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
         burst: "text-amber-300/90 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]",
@@ -908,7 +908,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     caution: {
         active: "text-yellow-400 bg-yellow-500/15 shadow-[0_0_12px_rgba(202,138,4,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(202,138,4,0.15)]",
+        idle: "text-white/70 hover:text-yellow-400 hover:bg-yellow-500/15 hover:shadow-[0_0_12px_rgba(202,138,4,0.3)]",
         ring: "text-yellow-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]",
         burst: "text-yellow-300/90 drop-shadow-[0_0_12px_rgba(250,204,21,0.9)]",
@@ -918,7 +918,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     danger: {
         active: "text-red-400 bg-red-500/15 shadow-[0_0_12px_rgba(220,38,38,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(220,38,38,0.15)]",
+        idle: "text-white/70 hover:text-red-400 hover:bg-red-500/15 hover:shadow-[0_0_12px_rgba(220,38,38,0.3)]",
         ring: "text-red-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(248,113,113,0.6)]",
         burst: "text-red-300/90 drop-shadow-[0_0_12px_rgba(248,113,113,0.9)]",
@@ -928,7 +928,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     muted: {
         active: "text-gray-300 bg-gray-500/15 shadow-[0_0_12px_rgba(75,85,99,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(75,85,99,0.15)]",
+        idle: "text-white/70 hover:text-gray-300 hover:bg-gray-500/15 hover:shadow-[0_0_12px_rgba(75,85,99,0.3)]",
         ring: "text-gray-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(156,163,175,0.6)]",
         burst: "text-gray-300/90 drop-shadow-[0_0_12px_rgba(156,163,175,0.9)]",
@@ -938,7 +938,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     soft: {
         active: "text-white/90 bg-white/[0.12] shadow-[0_0_12px_rgba(255,255,255,0.2)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]",
+        idle: "text-white/70 hover:text-white/90 hover:bg-white/[0.12] hover:shadow-[0_0_12px_rgba(255,255,255,0.2)]",
         ring: "text-white/70",
         ringGlow: "drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]",
         burst: "text-white/70 drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]",
@@ -948,7 +948,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     deep: {
         active: "text-zinc-200 bg-zinc-900/85 shadow-[0_0_12px_rgba(0,0,0,0.5)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(0,0,0,0.4)]",
+        idle: "text-white/70 hover:text-zinc-200 hover:bg-zinc-900/85 hover:shadow-[0_0_12px_rgba(0,0,0,0.5)]",
         ring: "text-zinc-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(161,161,170,0.6)]",
         burst: "text-zinc-300/90 drop-shadow-[0_0_12px_rgba(161,161,170,0.9)]",
@@ -958,7 +958,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     dim: {
         active: "text-white/60 bg-black/40 shadow-[0_0_12px_rgba(0,0,0,0.4)]",
-        idle: "text-white/50 hover:text-white/80 hover:bg-black/20 hover:shadow-[0_0_12px_rgba(0,0,0,0.3)]",
+        idle: "text-white/70 hover:text-white/60 hover:bg-black/40 hover:shadow-[0_0_12px_rgba(0,0,0,0.4)]",
         ring: "text-white/40",
         ringGlow: "drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]",
         burst: "text-white/40 drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]",
@@ -968,7 +968,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     discord: {
         active: "text-[#5865F2] bg-[#5865F2]/15 shadow-[0_0_12px_rgba(88,101,242,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(88,101,242,0.15)]",
+        idle: "text-white/70 hover:text-[#5865F2] hover:bg-[#5865F2]/15 hover:shadow-[0_0_12px_rgba(88,101,242,0.3)]",
         ring: "text-[#5865F2]",
         ringGlow: "drop-shadow-[0_0_8px_rgba(88,101,242,0.6)]",
         burst: "text-[#5865F2] drop-shadow-[0_0_12px_rgba(88,101,242,0.9)]",
@@ -978,7 +978,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     gloss: {
         active: "text-blue-300 bg-blue-500/15 shadow-[0_0_12px_rgba(59,130,246,0.35)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(59,130,246,0.2)]",
+        idle: "text-white/70 hover:text-blue-300 hover:bg-blue-500/15 hover:shadow-[0_0_12px_rgba(59,130,246,0.35)]",
         ring: "text-blue-300",
         ringGlow: "drop-shadow-[0_0_8px_rgba(147,197,253,0.6)]",
         burst: "text-blue-200/90 drop-shadow-[0_0_12px_rgba(147,197,253,0.9)]",
@@ -988,7 +988,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     pink: {
         active: "text-pink-400 bg-pink-500/15 shadow-[0_0_12px_rgba(219,39,119,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(219,39,119,0.15)]",
+        idle: "text-white/70 hover:text-pink-400 hover:bg-pink-500/15 hover:shadow-[0_0_12px_rgba(219,39,119,0.3)]",
         ring: "text-pink-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(244,114,182,0.6)]",
         burst: "text-pink-300/90 drop-shadow-[0_0_12px_rgba(244,114,182,0.9)]",
@@ -998,7 +998,7 @@ export const SIDEBAR_ITEM_PALETTE: Record<Tone, SidebarItemPalette> = {
     },
     emerald: {
         active: "text-emerald-400 bg-emerald-500/15 shadow-[0_0_12px_rgba(5,150,105,0.3)]",
-        idle: "text-white/70 hover:text-white hover:bg-white/5 hover:shadow-[0_0_12px_rgba(5,150,105,0.15)]",
+        idle: "text-white/70 hover:text-emerald-400 hover:bg-emerald-500/15 hover:shadow-[0_0_12px_rgba(5,150,105,0.3)]",
         ring: "text-emerald-400",
         ringGlow: "drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]",
         burst: "text-emerald-300/90 drop-shadow-[0_0_12px_rgba(52,211,153,0.9)]",

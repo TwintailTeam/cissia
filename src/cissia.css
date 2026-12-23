@@ -202,28 +202,9 @@ textarea,
 }
 
 .animate-slideInLeft,
-.animate-slideInRight,
-.animate-slideUp,
-.animate-slideDown,
-.animate-slideUpToPosition,
-.animate-slideDownToPosition,
-.animate-fadeIn,
-.animate-download-attention-pop,
-.animate-download-added-burst,
-.animate-download-queue-badge-pop {
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
 .animate-zoom-in,
 .animate-zoom-out,
 .animate-backdrop-in {
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
     contain: layout paint;
 }
 

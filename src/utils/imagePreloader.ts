@@ -2,6 +2,8 @@ const imageElementCache = new Map<string, HTMLImageElement | HTMLVideoElement>()
 const pendingPreloads = new Map<string, Promise<void>>();
 const loadedUrls = new Set<string>();
 const failedUrls = new Set<string>();
+// Elements hold decoded images and buffered video, keep only the most recently used ones
+const MAX_CACHED_ELEMENTS = 32;
 
 export const isLinux = typeof navigator !== "undefined" && navigator.platform.includes("Linux");
 
@@ -27,7 +29,9 @@ export function getFailedImageCount(): number {
 }
 
 export function getPreloadedImage(url: string): HTMLImageElement | HTMLVideoElement | undefined {
-    return imageElementCache.get(url);
+    const element = imageElementCache.get(url);
+    if (element) rememberElement(url, element);
+    return element;
 }
 
 export function cacheImage(url: string, element: HTMLImageElement | HTMLVideoElement, failed: boolean = false): void {
@@ -41,7 +45,7 @@ export function cacheImage(url: string, element: HTMLImageElement | HTMLVideoEle
     } else {
         loadedUrls.add(url);
         failedUrls.delete(url);
-        imageElementCache.set(url, element);
+        rememberElement(url, element);
     }
 }
 
@@ -75,7 +79,7 @@ export function preloadImage(src: string): Promise<void> {
             const handleReady = () => {
                 if (!loadedUrls.has(src)) {
                     loadedUrls.add(src);
-                    imageElementCache.set(src, video);
+                    rememberElement(src, video);
                     pendingPreloads.delete(src);
                     resolve();
                 }
@@ -107,7 +111,7 @@ export function preloadImage(src: string): Promise<void> {
                 const completeLoad = () => {
                     loadedUrls.add(src);
                     failedUrls.delete(src);
-                    imageElementCache.set(src, img);
+                    rememberElement(src, img);
                     pendingPreloads.delete(src);
                     resolve();
                 };
@@ -159,4 +163,12 @@ export function preloadImages(urls: string[], onProgress?: (loaded: number, tota
             });
         });
     });
+}
+
+function rememberElement(url: string, element: HTMLImageElement | HTMLVideoElement): void {
+    imageElementCache.delete(url);
+    imageElementCache.set(url, element);
+    while (imageElementCache.size > MAX_CACHED_ELEMENTS) {
+        imageElementCache.delete(imageElementCache.keys().next().value!);
+    }
 }

@@ -46,9 +46,10 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
 
     return (
         <div className="w-64 flex-shrink-0 h-full border-r border-white/5 bg-transparent p-4 flex flex-col gap-2 overflow-y-auto scrollbar-none relative">
-            <div className={`absolute left-4 right-4 rounded-xl transition-all duration-300 ease-out pointer-events-none will-change-transform ${styles.glow}`}
-                style={{ top: indicatorStyle.top, height: indicatorStyle.height, width: 'calc(100% - 2rem)' }}>
-                <div className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full transition-all duration-300 will-change-transform ${styles.accent} ${styles.shadow}`} />
+            {/* Moved with transform so sliding between tabs never triggers layout */}
+            <div className={`absolute top-0 left-4 right-4 rounded-xl transition-[transform,height,background-color,box-shadow] duration-300 ease-out pointer-events-none ${styles.glow}`}
+                style={{ transform: `translateY(${indicatorStyle.top}px)`, height: indicatorStyle.height, width: 'calc(100% - 2rem)' }}>
+                <div className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full transition-[background-color,box-shadow] duration-300 ${styles.accent} ${styles.shadow}`} />
             </div>
 
             {tabs.map((tab) => {

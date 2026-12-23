@@ -78,7 +78,7 @@ export function Background({ live, still, tone = "accent", pageOpen = false, pla
             </div>
 
             {!pageOpen && isVideo(src) && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-0 translate-y-2 group-hover/main:opacity-100 group-hover/main:translate-y-0 transition-all duration-300 ease-out">
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-0 translate-y-2 group-hover/main:opacity-100 group-hover/main:translate-y-0 transition-[opacity,translate] duration-300 ease-out">
                     <Button variant="round" size="md" onClick={togglePause} title={pausedSrc === src ? playLabel : pauseLabel}>
                         {pausedSrc === src ? <PlayIcon className="w-4 h-4 text-white/90 group-hover:text-white transition-colors ml-0.5" /> : <PauseIcon className="w-4 h-4 text-white/90 group-hover:text-white transition-colors" />}
                     </Button>

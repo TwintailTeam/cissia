@@ -28,9 +28,6 @@ export function PopupOverlay({ open, onClose, children }: PopupOverlayProps) {
             aria-modal={open}
             className={`absolute items-center justify-center top-0 bottom-0 left-16 right-0 p-8 z-50 flex ${open ? "animate-backdrop-in" : "pointer-events-none"}`}
             style={{
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-                transform: 'translateZ(0)',
                 visibility: open ? 'visible' : 'hidden',
                 opacity: open ? 1 : 0,
                 background: 'rgba(0,0,0,0.6)'
